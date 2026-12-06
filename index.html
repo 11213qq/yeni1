@@ -3396,6 +3396,8 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
         <button type="button" class="ck-fun-tab" role="tab" aria-selected="false" data-tab="quiz">🎯 Taş Bilmecesi</button>
 <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-coords" aria-controls="ck-panel-coords" aria-selected="false" data-tab="coords">Kare Dedektifi</button>
 <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-forks" aria-controls="ck-panel-forks" aria-selected="false" data-tab="forks">Atla Çatal Kur</button>
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-treasure" aria-controls="ck-panel-treasure" aria-selected="false" data-tab="treasure">Hazine Peşinde</button>
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-escape" aria-controls="ck-panel-escape" aria-selected="false" data-tab="escape">Şahı Kurtar</button>
       </div>
 <div class="ck-fun-panel" data-panel="coords" id="ck-panel-coords" role="tabpanel" aria-labelledby="ck-tab-coords" hidden>
   <div class="ck-game-grid">
@@ -3414,6 +3416,30 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
     <div class="ck-mini-board grid-8 ck-training-board" data-board role="group" aria-label="Atla Çatal Kur tahtası"></div>
     <div class="ck-game-info">
       <h3>Atla Çatal Kur</h3><p>Atı iki siyah kaleyi birden tehdit edeceği boş kareye götür.</p>
+      <p class="ck-meta-chip" data-round></p>
+      <p class="ck-game-status" data-prompt></p>
+      <p class="ck-game-status" data-feedback role="status"></p>
+      <div class="ck-game-actions"><button type="button" class="ck-action-btn" data-next disabled>Sonraki tur</button></div>
+    </div>
+  </div>
+</div>
+<div class="ck-fun-panel" data-panel="treasure" id="ck-panel-treasure" role="tabpanel" aria-labelledby="ck-tab-treasure" hidden>
+  <div class="ck-game-grid">
+    <div class="ck-mini-board grid-8 ck-training-board" data-board role="group" aria-label="Hazine Peşinde tahtası"></div>
+    <div class="ck-game-info">
+      <h3>Hazine Peşinde</h3><p>İki mücevherden yalnızca birine bu taşla tek hamlede ulaşabilirsin. Hangisi?</p>
+      <p class="ck-meta-chip" data-round></p>
+      <p class="ck-game-status" data-prompt></p>
+      <p class="ck-game-status" data-feedback role="status"></p>
+      <div class="ck-game-actions"><button type="button" class="ck-action-btn" data-next disabled>Sonraki tur</button></div>
+    </div>
+  </div>
+</div>
+<div class="ck-fun-panel" data-panel="escape" id="ck-panel-escape" role="tabpanel" aria-labelledby="ck-tab-escape" hidden>
+  <div class="ck-game-grid">
+    <div class="ck-mini-board grid-8 ck-training-board" data-board role="group" aria-label="Şahı Kurtar tahtası"></div>
+    <div class="ck-game-info">
+      <h3>Şahı Kurtar</h3><p>Şahın tehdit altında! Onu bir hamlede güvenli bir kareye götür.</p>
       <p class="ck-meta-chip" data-round></p>
       <p class="ck-game-status" data-prompt></p>
       <p class="ck-game-status" data-feedback role="status"></p>
@@ -3581,7 +3607,62 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
       }
     }));
 
-    for (const [key, rounds] of Object.entries({coords:trainingCoordinates,forks:trainingForks})) {
+
+    const trainingPieces = {
+      at:['♘','beyaz at'], kale:['♜','siyah kale'], beyazKale:['♖','beyaz kale'],
+      beyazFil:['♗','beyaz fil'], beyazVezir:['♕','beyaz vezir'], beyazSah:['♔','beyaz şah'],
+      fil:['♝','siyah fil'], sah:['♚','siyah şah'], duvar:['♙','beyaz piyon'], elmas:['💎','mücevher']
+    };
+    const trainingVector = (from,to) => [
+      trainingFiles.indexOf(to[0])-trainingFiles.indexOf(from[0]), Number(to[1])-Number(from[1])
+    ];
+    const trainingLine = (from,to,axis) => {
+      const [x,y] = trainingVector(from,to);
+      if (!(x || y)) return false;
+      return axis === 'straight' ? x===0 || y===0 : Math.abs(x)===Math.abs(y);
+    };
+    const trainingTreasure = [
+      ['beyazKale','d4','d7','g4','f4','Kale yatay ya da dikey gider. Taşların üstünden atlayamaz.'],
+      ['beyazFil','c3','a5','f6','e5','Fil çapraz gider. Yolundaki taşın üzerinden atlayamaz.'],
+      ['at','d4','f5','f4','e4','At iki kare bir yönde, bir kare yana gider. Aradaki taşların üzerinden atlayabilir.'],
+      ['beyazVezir','e4','b7','h4','g4','Vezir yatay, dikey ve çapraz gider. Yolunun açık olması gerekir.'],
+      ['beyazSah','d4','e5','f6',null,'Şah her yönde yalnızca bir kare ilerler.']
+    ].map(([piece,start,reachable,decoy,blocker,rule]) => ({
+      prompt: trainingPieces[piece][1] + ' ' + start + ' karesinde. Ulaşabileceği mücevheri seç.',
+      pieces: {[start]:piece,[reachable]:'elmas',[decoy]:'elmas',...(blocker ? {[blocker]:'duvar'} : {})},
+      moveFrom: start,
+      check(square) {
+        if (square === reachable) return [true,'Hazine senin! ' + rule];
+        return [false,square === decoy ? rule : 'Tahtadaki iki mücevherden birini seç.'];
+      }
+    }));
+    const trainingEscape = [
+      ['e1',[['e8','kale'],['a4','fil'],['h8','sah']]],
+      ['h1',[['h8','kale'],['b7','fil'],['a8','sah']]],
+      ['a1',[['a8','kale'],['g7','fil'],['h8','sah']]],
+      ['d1',[['d8','kale'],['h5','fil'],['f3','sah']]],
+      ['h8',[['h1','kale'],['e5','fil'],['a1','sah']]]
+    ].map(([start,opponents]) => ({
+      prompt: 'Beyaz şah ' + start + ' karesinde. Bir komşu kare seç.',
+      pieces: {[start]:'beyazSah',...Object.fromEntries(opponents)},
+      moveFrom: start,
+      check(square) {
+        const distance = (from,to) => Math.max(...trainingVector(from,to).map(Math.abs));
+        if (distance(start,square)!==1) return [false,'Şah yalnızca bir komşu kareye gidebilir.'];
+        const attacker = opponents.find(([position,piece]) => piece === 'sah'
+          ? distance(position,square)<=1
+          : trainingLine(position,square,piece==='kale' ? 'straight' : 'diagonal') &&
+            !opponents.some(([blocker]) => {
+              const [dx,dy] = trainingVector(position,square);
+              const [bx,by] = trainingVector(position,blocker);
+              return dx*by===dy*bx && bx*dx+by*dy>0 && Math.max(Math.abs(bx),Math.abs(by))<distance(position,square);
+            }));
+        if (attacker) return [false,trainingPieces[attacker[1]][1] + ' ' + square + ' karesini tehdit ediyor. Başka bir kare dene.'];
+        return [true,'Şah güvende! Siyah taşlar ' + square + ' karesini tehdit etmiyor.'];
+      }
+    }));
+
+    for (const [key, rounds] of Object.entries({coords:trainingCoordinates,forks:trainingForks,treasure:trainingTreasure,escape:trainingEscape})) {
       const panel = zone.querySelector('[data-panel="'+key+'"]');
       const board = panel.querySelector('[data-board]');
       const roundLabel = panel.querySelector('[data-round]');
@@ -3613,11 +3694,21 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
           if (!correct) return;
           solved = true;
           next.disabled = false;
+          const {moveFrom,pieces} = rounds[roundIndex];
+          if (moveFrom) {
+            paintTrainingCell(cells[trainingSquares.indexOf(moveFrom)],moveFrom);
+            paintTrainingCell(button,square,pieces[moveFrom]);
+          }
           addStars(3,button);
         });
         board.appendChild(button);
         return button;
       });
+      function paintTrainingCell(button,square,piece) {
+        const [symbol,name] = trainingPieces[piece] ?? ['',''];
+        button.setAttribute('aria-label',name ? square + ', ' + name : square);
+        button.firstElementChild.textContent = symbol;
+      }
       function showRound() {
         const round = rounds[roundIndex];
         roundLabel.textContent = 'Tur ' + (roundIndex+1) + ' / ' + rounds.length;
@@ -3630,9 +3721,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
         lastCell = null;
         cells.forEach((button,i) => {
           const square = trainingSquares[i];
-          const piece = round.pieces[square];
-          button.setAttribute('aria-label', square + (piece === 'at' ? ', beyaz at' : piece ? ', siyah kale' : ''));
-          button.firstElementChild.textContent = piece === 'at' ? '♘' : piece ? '♜' : '';
+          paintTrainingCell(button,square,round.pieces[square]);
         });
       }
       next.addEventListener('click', () => {
