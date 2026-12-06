@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132340"/>
+      <stop offset="55%" stop-color="#1b3159"/>
+      <stop offset="100%" stop-color="#27477d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f5734d" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#e85d38" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#132340" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe082"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5734d"/>
+      <stop offset="100%" stop-color="#d84c27"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <g opacity="0.09" fill="#fbf6ec">
+    <rect x="0" y="280" width="40" height="40"/><rect x="80" y="280" width="40" height="40"/><rect x="160" y="280" width="40" height="40"/>
+    <rect x="40" y="320" width="40" height="40"/><rect x="120" y="320" width="40" height="40"/><rect x="200" y="320" width="40" height="40"/>
+    <rect x="560" y="0" width="40" height="40"/><rect x="600" y="40" width="40" height="40"/>
+  </g>
+  <circle cx="475" cy="182" r="118" fill="none" stroke="#ff9c7a" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="475" cy="182" r="92" fill="#0f1e38" fill-opacity="0.72" stroke="#f5734d" stroke-width="3.5"/>
+  <path d="M446 112 L456 92 L475 104 L494 92 L504 112 Z" fill="url(#gold)"/>
+  <circle cx="456" cy="89" r="4" fill="#ffe082"/>
+  <circle cx="475" cy="96" r="4.5" fill="#ffe082"/>
+  <circle cx="494" cy="89" r="4" fill="#ffe082"/>
+  <path d="M438 240 L512 240 L508 224 C498 220 494 206 498 190 C504 170 498 142 478 132 C466 126 452 128 446 138 L434 156 C431 161 434 168 441 168 L456 165 C450 178 442 198 442 224 Z" fill="#fbf6ec"/>
+  <circle cx="460" cy="148" r="4.2" fill="#132340"/>
+  <rect x="430" y="240" width="90" height="14" rx="7" fill="url(#coral)"/>
+  <g fill="#ffe082">
+    <path d="M368 88 L372 98 L382 102 L372 106 L368 116 L364 106 L354 102 L364 98 Z"/>
+    <path d="M568 116 L571 123 L578 126 L571 129 L568 136 L565 129 L558 126 L565 123 Z"/>
+    <circle cx="578" cy="244" r="4.5" fill="#ff9c7a"/>
+    <circle cx="378" cy="252" r="3.5" fill="#ff9c7a"/>
+  </g>
+  <rect x="38" y="54" width="218" height="32" rx="16" fill="url(#coral)"/>
+  <text x="147" y="75" text-anchor="middle" font-family="Outfit,Trebuchet MS,Segoe UI,sans-serif" font-size="13.5" font-weight="800" letter-spacing="1.2" fill="#fffdf7">ROMAKAT PORTRESİ</text>
+  <text x="38" y="142" font-family="Fredoka,Trebuchet MS,Segoe UI,sans-serif" font-size="38" font-weight="700" fill="#fffdf7">GM Yağız</text>
+  <text x="38" y="188" font-family="Fredoka,Trebuchet MS,Segoe UI,sans-serif" font-size="38" font-weight="700" fill="#ff9c7a">Erdoğmuş</text>
+  <text x="38" y="226" font-family="Outfit,Trebuchet MS,Segoe UI,sans-serif" font-size="18" font-weight="600" fill="#dbe6f8">Türkiye’nin Genç Büyükustası</text>
+  <rect x="38" y="256" width="210" height="36" rx="18" fill="rgba(255,253,247,0.12)" stroke="rgba(255,156,122,0.45)" stroke-width="1.5"/>
+  <text x="143" y="279" text-anchor="middle" font-family="Outfit,Trebuchet MS,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffe082">★ İlham Veren Satranç Hikâyesi</text>
+</svg>
