@@ -1,0 +1,714 @@
+<!doctype html><html lang="tr" data-route="@@ROUTE@@"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:ChessRounded;src:url(./romakat-media/ra-a73-1.woff2)}@font-face{font-family:ChessRounded;src:url(./romakat-media/ra-a73-2.woff2);font-weight:800}
+:root{font-family:ChessRounded,system-ui,sans-serif;color:#19280f;background:#f2f2f2;--green:#639e40;--orange:#ffa84d;--ink:#19280f}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #12689a;outline-offset:3px}[hidden]{display:none!important}
+header{background:var(--green);color:white;position:relative;z-index:3}.toolbar{min-height:60px;max-width:1240px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:34px}.brand img{display:block;width:160px;max-height:45px}.account{display:flex;gap:19px;align-items:center;white-space:nowrap}.account a,.toolbar nav a{text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-around;flex:1;gap:18px}nav details{position:relative}summary{cursor:pointer}nav summary{padding:18px 0;white-space:nowrap}nav ul{position:absolute;min-width:180px;left:-12px;top:100%;background:#fff;color:var(--ink);list-style:none;padding:6px;margin:0;border-radius:10px;box-shadow:0 4px 16px #0003}nav li a{display:block;padding:9px 12px;border-radius:6px}nav li a:hover{background:#e6efd9}
+#menu-toggle,.app-banner{display:none}
+.cta{background:var(--orange);color:#472604;border:0;border-radius:19px;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;min-height:54px;padding:12px 24px;font-weight:800;font-size:20px;box-shadow:0 3px 5px #b9733850;transition:background .16s,transform .16s}.cta:hover{background:#ffbc6d;transform:translateY(-2px)}.cta.small{min-height:32px;border-radius:11px;font-size:14px;padding:7px 15px}
+.hero{text-align:center}.scene{min-height:410px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#5bc9ec,#d8f6fa 76%,#b8dc88 77%);padding:28px 18px 0}.scene h1{font-size:clamp(42px,4vw,58px);max-width:595px;line-height:1.12;margin:0 auto;position:relative;z-index:1}.cloud{position:absolute;width:190px;height:36px;border-radius:50%;background:#fff9;top:50px;left:8%;box-shadow:32px -14px 0 -2px #fff9,80px 8px 0 -10px #fff9}.cloud.right{left:auto;right:10%;top:105px;scale:.8}.hill{position:absolute;inset:auto -10% 0;height:38%;z-index:-1;background:radial-gradient(ellipse at 18% 120%,#79b864 50%,transparent 51%),radial-gradient(ellipse at 79% 120%,#8ac774 50%,transparent 51%)}.hero-art{display:flex;justify-content:center;align-items:end;gap:12px;position:absolute;bottom:22px;left:0;right:0;font-family:'Segoe UI Symbol',serif;font-size:clamp(55px,8vw,115px);line-height:1;color:#3a6939;text-shadow:0 6px #244a30,0 10px 14px #244a3050}.hero-art span:nth-child(2n){color:#754fa4;transform:rotate(-10deg);font-size:.78em}.hero-art span:nth-child(3){color:#ffb72b;font-size:1.22em}
+.hero-actions{display:flex;justify-content:center;gap:20px;position:relative;margin:-1px auto 0;padding:0 18px}.hero-actions .cta{width:270px}.stats,.cards,.section{max-width:1060px;margin:0 auto;padding:38px 24px}.stats{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding-top:74px;padding-bottom:26px}.stats b,.stats span{display:block}.stats b{font-size:30px}.stats .icon{font-size:54px;margin-bottom:10px}.section h2{text-align:center;font-size:clamp(25px,4vw,36px);margin:0 0 14px}.section>p{text-align:center;max-width:680px;margin:0 auto 22px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;padding:12px 0}.card{display:block;background:white;border-radius:16px;padding:20px;box-shadow:0 2px 6px #0001;text-decoration:none;overflow:hidden}.card h3{margin:8px 0}.card p{margin:0;line-height:1.5}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.card .icon{font-size:39px}.feature{background:#e5efd8}.carousel{text-align:center;background:#fff;border-radius:16px;padding:22px}.carousel blockquote{min-height:3em;margin:0 auto 16px;max-width:600px}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.controls button,.plain{border:1px solid #bac9b0;background:white;border-radius:8px;padding:8px 13px;color:var(--ink)}.controls [aria-current=true]{background:#426d2e;color:white}.page{width:min(1080px,100%);padding:30px 24px 64px;margin:auto;min-height:56vh}.page h1{font-size:clamp(30px,5vw,48px);margin:8px 0 16px}.page p,.page li{line-height:1.6}.page details{background:white;padding:14px;margin:10px 0;border-radius:8px}.page img{max-width:100%}.game{display:grid;grid-template-columns:minmax(0,550px) minmax(210px,1fr);gap:24px;align-items:start}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff}.square{border:0;border-radius:0;position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;background:#f2f6dc;color:#171b1c;font-family:'Segoe UI Symbol',serif;font-size:clamp(19px,6vw,61px);line-height:1}.square.dark{background:#80aa56}.square.white{color:#fff;text-shadow:1px 1px 2px #17210e,-1px -1px 1px #17210e}.square[aria-pressed=true]{background:#f4ca41}.square.target:after{content:'';position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:#263c2866}.square small{position:absolute;left:3px;bottom:3px;font:11px ChessRounded;color:#27351e;text-shadow:0 0 3px white}.game-panel{background:white;border-radius:12px;padding:16px}.game-panel p{margin:8px 0 12px}.game-panel .controls{justify-content:start}.game-panel label{display:block;margin:12px 0}.game-panel textarea{width:100%;resize:vertical}.moves{max-height:155px;overflow:auto;overflow-wrap:anywhere;color:#43513b}
+footer{background:#e0e7d9;padding:25px 20px;text-align:center}footer a{display:inline-block;margin:6px 9px}footer p{margin:8px 0}
+@media(max-width:980px){.app-banner:not([hidden]){display:flex;align-items:center;gap:8px;padding:12px 16px;background:#426e29;color:white;min-height:69px}.app-banner button{border:0;color:white;background:none;font-size:28px;padding:0 6px 0 0}.app-banner small{display:block}.app-banner small span{color:#ffc832}.app-banner .cta{margin-left:auto;color:#472604}.toolbar{min-height:69px;gap:20px}.brand img{width:109px}.toolbar nav{display:none;position:absolute;top:100%;left:0;right:0;background:#4d7d31;padding:12px 22px;align-items:stretch}.toolbar nav.open{display:grid;justify-content:stretch;gap:5px}.toolbar nav ul{position:static;box-shadow:none}.toolbar nav summary{padding:8px 0}.account{margin-left:auto}#menu-toggle{display:block;color:white;border:0;background:none;padding:0;font-size:25px}.scene{min-height:390px}.scene h1{max-width:760px}}
+@media(max-width:560px){.toolbar{padding:0 14px;gap:12px}.brand img{width:92px}.account{gap:9px;font-size:14px}.account .cta{padding-inline:10px}.scene{min-height:312px;padding-top:38px}.scene h1{font-size:27px;max-width:330px}.hero-art{bottom:36px;gap:4px}.hero-actions{display:grid;gap:15px;margin-top:-24px}.hero-actions .cta{width:min(324px,calc(100vw - 38px))}.stats{grid-template-columns:1fr;gap:15px;padding-top:54px}.stats>div{display:grid;grid-template-columns:52px auto;column-gap:8px;text-align:left;align-items:center;width:210px;margin:auto}.stats .icon{grid-row:span 2;font-size:41px;margin:0}.stats b{font-size:25px}.section,.page{padding-inline:16px}.game{grid-template-columns:1fr;gap:14px}.square{font-size:clamp(20px,9vw,54px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.toolbar nav summary{list-style:none}
+.toolbar nav summary::-webkit-details-marker{display:none}
+.toolbar nav summary::after{content:'';display:inline-block;margin-inline-start:7px;border:5px solid transparent;border-bottom:0;border-top-color:currentColor;vertical-align:middle}
+@media(min-width:981px){.hero-actions{margin-top:0}.stats{padding-top:78px;padding-bottom:31px}.stats .icon{min-height:76px;margin-bottom:12px}.stats b{margin-bottom:6px}}
+@media(max-width:560px){.hero-art{bottom:40px}.brand img{max-height:30px}.stats>div{width:184px}}
+
+.board .ck-move-glow{animation:ck-move-glow .42s ease-out}
+@keyframes ck-move-glow{0%,100%{box-shadow:none}38%{box-shadow:inset 0 0 0 5px #ffd760}}
+.ck-game-celebration{position:relative;height:0;pointer-events:none;z-index:1}
+.ck-game-celebration span{position:absolute;left:50%;top:0;font:800 23px/1 system-ui;color:var(--tone);text-shadow:0 1px 2px #47301f40;animation:ck-game-star .68s ease-out both}
+@keyframes ck-game-star{0%{transform:translate(-50%,0) scale(.4);opacity:0}18%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) rotate(var(--spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.board .ck-move-glow,.ck-game-celebration span{animation:none!important}.ck-game-celebration{display:none}}
+.square.ra-coached{outline:3px solid #b94a23!important;outline-offset:-4px}
+.ra-piece-quiz{min-inline-size:0;border:1px solid #bb9268;border-radius:12px;margin:14px 0 0;padding:12px}
+.ra-piece-quiz legend{font-weight:750;padding:0 6px}
+.ra-answers{display:flex;flex-wrap:wrap;gap:8px}
+.ra-answers button{min-height:44px;padding:7px 10px;border:1px solid #36547c;border-radius:8px;color:#192e50;background:#fff8e8;font:inherit;cursor:pointer}
+.ra-answers button:focus-visible{outline:3px solid #34598a;outline-offset:2px}
+.ra-piece-quiz [role=status]:empty{display:none}
+</style><body>
+  <aside class="app-banner" id="app-banner">
+    <button id="close-banner" aria-label="Uygulama bandını kapat">×</button>
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cdefs%3E%3ClinearGradient%20id='rka'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0%25'%20stop-color='%23f5734d'/%3E%3Cstop%20offset='100%25'%20stop-color='%23df502c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='48'%20height='48'%20rx='12'%20fill='%231b3159'/%3E%3Crect%20x='3'%20y='3'%20width='42'%20height='42'%20rx='10'%20fill='url(%23rka)'/%3E%3Cpath%20d='M14%2011h4v4h3v-6h6v6h3v-4h4v7l-3%202.5v9.5l3.5%203v3h-21v-3l3.5-3v-9.5L14%2018z'%20fill='%23fffdf7'/%3E%3Ccircle%20cx='24'%20cy='25'%20r='2.2'%20fill='%23df502c'/%3E%3C/svg%3E" alt="Romakat Akademi" width="42" height="42">
+    <div><strong>Romakat Akademi</strong><small><span>★★★★★</span> Çocuklar için Satranç</small></div>
+    <a class="cta small" href="#app">Uygulama</a>
+  </aside>
+  <header>
+    <div class="toolbar">
+      <button id="menu-toggle" aria-label="Menü" aria-expanded="false" aria-controls="nav">☰</button>
+      <a class="brand" href="#home"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20216%2052'%3E%3Cdefs%3E%3ClinearGradient%20id='rk'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0%25'%20stop-color='%23f5734d'/%3E%3Cstop%20offset='100%25'%20stop-color='%23df502c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x='2'%20y='4'%20width='44'%20height='44'%20rx='12'%20fill='url(%23rk)'%20stroke='%23fffdf7'%20stroke-opacity='0.35'%20stroke-width='1.5'/%3E%3Cpath%20d='M14%2013h4v4h3v-6h6v6h3v-4h4v7l-3%202.5v9.5l3.5%203v3h-21v-3l3.5-3v-9.5L14%2020z'%20fill='%23fffdf7'/%3E%3Ccircle%20cx='24'%20cy='27'%20r='2.2'%20fill='%23df502c'/%3E%3Ctext%20x='56'%20y='29'%20font-family='Trebuchet%20MS,Nunito,Segoe%20UI,Arial,sans-serif'%20font-size='25'%20font-weight='900'%20letter-spacing='0.3'%20fill='%23fffdf7'%3ERomakat%3C/text%3E%3Ctext%20x='57'%20y='45'%20font-family='Trebuchet%20MS,Nunito,Segoe%20UI,Arial,sans-serif'%20font-size='11.5'%20font-weight='800'%20letter-spacing='3.6'%20fill='%23ff9c7a'%3EAKADEM%C4%B0%3C/text%3E%3C/svg%3E" alt="Romakat Akademi"></a>
+      <nav id="nav" aria-label="Ana menü"></nav>
+      <div class="account"><a href="#login">Giriş</a><a class="cta small" href="#register">Kaydol</a></div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer id="footer"></footer>
+<script>const inlineImages={"rules":"./romakat-media/ed29d0a23b9557c9.jpg","teach":"./romakat-media/c2d4417806f16d6a.jpg","yagiz":"./romakat-media/ra-a73-3.png"};
+const INITIAL = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const files = 'abcdefgh';
+const nameOf = i => files[i % 8] + (8 - Math.floor(i / 8));
+const indexOf = name => (8 - Number(name[1])) * 8 + files.indexOf(name[0]);
+const colorOf = piece => piece === piece.toUpperCase() ? 'w' : 'b';
+const opposite = color => color === 'w' ? 'b' : 'w';
+const knights = [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+const straight = [[1,0],[-1,0],[0,1],[0,-1]];
+const diagonal = [[1,1],[1,-1],[-1,1],[-1,-1]];
+const directions = [...straight, ...diagonal];
+
+function readPosition(fen) {
+  const [layout, turn, rights = '-', passant = '-', half = '0', full = '1'] = fen.trim().split(/\s+/);
+  const rows = layout.split('/').map(row => [...row].flatMap(x => /^[1-8]$/.test(x) ? Array(Number(x)).fill(null) : [x]));
+  const board = rows.flat();
+  if (rows.length !== 8 || rows.some(row => row.length !== 8) ||
+      board.some(x => x && !/^[prnbqk]$/i.test(x)) || !/^[wb]$/.test(turn) ||
+      !/^(?:-|K?Q?k?q?)$/.test(rights) || !/^(?:-|[a-h][36])$/.test(passant) ||
+      !/^\d+$/.test(half) || !/^[1-9]\d*$/.test(full) ||
+      ['K','k'].some(king => board.filter(x => x === king).length !== 1)) {
+    throw Error('FEN konumu geçersiz.');
+  }
+  return {board, turn, rights, ep: passant === '-' ? -1 : indexOf(passant), half: Number(half), full: Number(full)};
+}
+
+function candidates(state, from, attacksOnly = false) {
+  const {board} = state;
+  const piece = board[from];
+  if (!piece) return [];
+  const side = colorOf(piece), kind = piece.toLowerCase(), result = [];
+  const x = from % 8, y = Math.floor(from / 8);
+  const jump = (dx, dy) => x + dx >= 0 && x + dx < 8 && y + dy >= 0 && y + dy < 8 ? from + dx + dy * 8 : -1;
+  const add = (to, special) => {
+    if (to < 0) return;
+    if (kind === 'p' && (to < 8 || to >= 56) && !attacksOnly) {
+      for (const promotion of 'qrbn') result.push({from,to,promotion});
+    } else result.push({from,to,special});
+  };
+  if (kind === 'p') {
+    const step = side === 'w' ? -1 : 1;
+    for (const dx of [-1,1]) {
+      const to = jump(dx,step);
+      if (to < 0) continue;
+      const target = board[to];
+      if (attacksOnly || (target && colorOf(target) !== side)) add(to);
+      else if (!target && to === state.ep && board[to-step*8] === (side === 'w' ? 'p' : 'P')) add(to,'ep');
+    }
+    const one = jump(0,step);
+    if (!attacksOnly && one >= 0 && !board[one]) {
+      add(one);
+      const two = jump(0,step*2);
+      if (y === (side === 'w' ? 6 : 1) && !board[two]) add(two,'double');
+    }
+    return result;
+  }
+  const rays = {n:knights,b:diagonal,r:straight,q:directions,k:directions}[kind];
+  for (const [dx,dy] of rays) {
+    for (let length=1;length<8;length++) {
+      const to = jump(dx*length,dy*length);
+      if (to < 0) break;
+      const target = board[to];
+      if (!target || colorOf(target) !== side || attacksOnly) add(to);
+      if (target || kind === 'n' || kind === 'k') break;
+    }
+  }
+  if (kind === 'k' && !attacksOnly && from === (side === 'w' ? 60 : 4)) {
+    const enemy = opposite(side), rook = side === 'w' ? 'R' : 'r';
+    for (const sign of [1,-1]) {
+      const flag = sign === 1 ? 'K' : 'Q';
+      const available = state.rights.includes(side === 'w' ? flag : flag.toLowerCase());
+      const clear = !board[from+sign] && !board[from+2*sign] && (sign === 1 || !board[from-3]);
+      if (available && clear && board[from+(sign === 1 ? 3 : -4)] === rook &&
+          !attacked(state,from,enemy) && !attacked(applyMove(state,{from,to:from+sign}),from+sign,enemy)) {
+        add(from+2*sign,'castle');
+      }
+    }
+  }
+  return result;
+}
+
+function attacked(state, square, by) {
+  return state.board.some((piece, i) => piece && colorOf(piece) === by &&
+    candidates(state,i,true).some(move => move.to === square));
+}
+
+function inCheck(state, side = state.turn) {
+  return attacked(state,state.board.indexOf(side === 'w' ? 'K' : 'k'),opposite(side));
+}
+
+function applyMove(state, {from,to,promotion,special}) {
+  const board = state.board.slice(), piece = board[from], capture = board[to];
+  const turn = opposite(state.turn), pawn = piece.toLowerCase() === 'p';
+  let rights = state.rights;
+  board[from] = null;
+  board[to] = promotion ? (state.turn === 'w' ? promotion.toUpperCase() : promotion) : piece;
+  if (special === 'ep') board[to + (state.turn === 'w' ? 8 : -8)] = null;
+  if (special === 'castle') {
+    const rook = to > from ? from+3 : from-4;
+    board[(from+to)/2] = board[rook];
+    board[rook] = null;
+  }
+  if (piece === 'K') rights = rights.replace(/[KQ]/g,'');
+  if (piece === 'k') rights = rights.replace(/[kq]/g,'');
+  for (const [square,flag] of [[0,'q'],[7,'k'],[56,'Q'],[63,'K']]) {
+    if (from === square || to === square) rights = rights.replace(flag,'');
+  }
+  return {board,turn,rights,ep:special === 'double' ? (from+to)/2 : -1,
+    half:pawn || capture ? 0 : state.half+1,full:state.full+Number(state.turn === 'b')};
+}
+
+function legalMoves(state) {
+  return state.board.flatMap((piece,i) => piece && colorOf(piece) === state.turn
+    ? candidates(state,i).filter(move => !/k/i.test(state.board[move.to] || '') &&
+      !inCheck(applyMove(state,move),state.turn))
+    : []);
+}
+
+function positionKey(state) {
+  const ep = state.ep >= 0 && legalMoves(state).some(move => move.special === 'ep') ? state.ep : -1;
+  return [state.board.map(piece => piece || '-').join(''),state.turn,state.rights.replace('-',''),ep].join(' ');
+}
+
+function insufficient(board) {
+  const minor = board.flatMap((p,i) => p && !/k/i.test(p) ? [[p.toLowerCase(),i]] : []);
+  if (minor.length <= 1) return minor.every(([p]) => /[bn]/.test(p));
+  return minor.every(([p,i]) => p === 'b' && (i + Math.floor(i/8)) % 2 === (minor[0][1] + Math.floor(minor[0][1]/8)) % 2);
+}
+
+function gameResult(state, previous, moves) {
+  if (!moves.length) return inCheck(state) ? `Şah mat! ${state.turn === 'w' ? 'Siyah' : 'Beyaz'} kazandı.` : 'Pat. Oyun berabere.';
+  if (insufficient(state.board)) return 'Yetersiz taş. Oyun berabere.';
+  if (state.half >= 100) return 'Elli hamle kuralı. Oyun berabere.';
+  const key = positionKey(state);
+  if (previous.filter(p => positionKey(p) === key).length >= 2) return 'Üç konum tekrarı. Oyun berabere.';
+  return '';
+}
+
+const main = document.querySelector('#main');
+const nav = document.querySelector('#nav');
+const toggle = document.querySelector('#menu-toggle');
+const groups = {
+  'Oyna': ['online','computer','local','slow','puzzles','duel','vision','workouts'],
+  'Öğren': ['lessons','videos','articles','terms','analysis'],
+  'Öğret': ['classroom','lesson-planner','grants'],
+  'Kaynaklar': ['resources','events','events-calendar','about','infographics']
+};
+const labels = {
+  home:'Ana sayfa', play:'Oyna', learn:'Satranç öğren', avatar:'Avatarım', online:'Saatli Maç',
+  computer:'Botlarla Oynayın', local:'İki Kişilik Oyun', puzzles:'Bulmacalar', duel:'Bulmaca Düellosu',
+  vision:'Tahta Görüşü', workouts:'Egzersizler', lessons:'Dersler', videos:'Videolar',
+  slow:'Yavaş Satranç', 'rook-mate':'Kaleyle Mat', 'queen-mate':'Vezirle Mat', tactics:'Taş Alma Alıştırması',
+  articles:'Makaleler', terms:'Satranç Terimleri', analysis:'Analiz', classroom:'Satranç Sınıfı',
+  'lesson-planner':'Ders Planlayıcı', grants:'Destek Programları', resources:'Kaynaklar',
+  events:'Etkinlikler', 'events-calendar':'Etkinlik Takvimi', about:'Hakkımızda',
+  infographics:'Bilgi Grafikleri', app:'Mobil Uygulama', legal:'Gizlilik ve Güvenlik',
+  membership:'Altın Üyelik', login:'Giriş', register:'Kaydol', rules:'Satranç Nasıl Oynanır?',
+  teach:'Çocuklara Satranç Öğretmek', yagiz:'Yağız Kaan Erdoğmuş'
+};
+const icons = {online:'♟',computer:'🤖',lessons:'📕',puzzles:'🧩',analysis:'♜',vision:'🎯',local:'♞',terms:'📚',classroom:'🏫'};
+const summaries = {
+  online:'Bir arkadaşınla aynı cihazda 5, 10 veya 15 dakikalık maç oyna.', computer:'Bir bilgisayar rakibine karşı pratik yap.',
+  slow:'Aynı cihazda süresiz oyna. Kaldığın yer tarayıcıda saklanır.',
+  duel:'İki oyuncu sırayla aynı bulmacaları çözer. Süren dolmadan puan topla.',
+  'rook-mate':'Kaleyle tek hamlede mat et.', 'queen-mate':'Vezirle tek hamlede mat et.',
+  tactics:'Alınabilecek değerli taşları bul.',
+  lessons:'Taşları tanı ve temel kuralları keşfet.', puzzles:'Konumu incele ve doğru hamleyi bul.',
+  analysis:'Tahta üzerinde hamleleri incele ve bir FEN konumu yükle.',
+  vision:'Satranç tahtasında kareleri hızlıca bul.', local:'Sırayla hamle yaparak bir arkadaşınla oyna.',
+  workouts:'Mat, taş alma ve koordinat alıştırmalarıyla pratik yap.'
+};
+const articles = ['rules','teach','yagiz'];
+const lessons = [
+  ['p','Piyon','Piyon boş kareye bir adım ilerler; ilk hamlesinde önü açıksa iki kare gidebilir. Taş alırken çapraz vurur (tahtadaki kırmızı kareler). Son sıraya ulaşan piyon vezire, kaleye, file ya da ata dönüşür!'],
+  ['n','At','At L harfi çizer: iki kare bir yöne, bir kare yana. Diğer taşların üzerinden atlayabilen tek taştır. Her hamlede kare rengi değişir; açık karedeki at koyu kareye gider.'],
+  ['b','Fil','Fil çapraz yollarda istediği kadar ilerler. Oyun boyunca hep aynı renkli karelerde kalır. İki fil birlikte çalışınca tahtanın iki rengini de kontrol eder.'],
+  ['r','Kale','Kale yatay ve dikey doğrultuda istediği kadar boş kare ilerler. Açık sütunlarda çok güçlüdür. Şahla birlikte rok adlı özel bir hamle yapabilir.'],
+  ['q','Vezir','Vezir kale ile filin gücünü birleştirir: düz ve çapraz, istediği kadar ilerler. Tahtanın en güçlü taşıdır, onu erkenden tehlikeye atma!'],
+  ['k','Şah','Şah her yöne yalnızca bir kare gider ve rakibin saldırdığı kareye gidemez. Şahı kaçacak yeri kalmayan oyuncu şah-mat olur ve oyunu kaybeder.']
+];
+const link = (id, title = labels[id], cls = '') => `<a class="${cls}" href="#${id}">${title}</a>`;
+const cards = ids => `<div class="cards">${ids.map(id => link(id,
+  `${articles.includes(id) ? `<img src="${inlineImages[id]}" alt="">` : `<span class="icon" aria-hidden="true">${icons[id] || '♟'}</span>`}
+  <h3>${labels[id]}</h3>${summaries[id] ? `<p>${summaries[id]}</p>` : ''}`, 'card')).join('')}</div>`;
+const section = (title, body, cls='') => `<section class="${cls}"><div class="section"><h2>${title}</h2>${body}</div></section>`;
+const page = (title, body) => `<div class="page">${link('home','Ana sayfa')}<h1>${title}</h1>${body}</div>`;
+nav.innerHTML = link('avatar') + Object.entries(groups).map(([title,ids]) =>
+  `<details><summary>${title}</summary><ul>${ids.map(id => `<li>${link(id)}</li>`).join('')}</ul></details>`).join('');
+document.querySelector('#footer').innerHTML = ['about','legal','resources','events','app','membership'].map(id => link(id)).join('') +
+  '<p>Romakat Akademi · Yerel Türkçe sürüm</p>';
+toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
+document.querySelector('#close-banner').onclick = () => { document.querySelector('#app-banner').hidden = true; };
+nav.addEventListener('toggle', event => {
+  if (event.target.open) nav.querySelectorAll('details').forEach(el => { if (el !== event.target) el.open = false; });
+},true);
+document.addEventListener('keydown',event => { if (event.key === 'Escape') closeMenu(); });
+function closeMenu() {
+  nav.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+  nav.querySelectorAll('details').forEach(el => { el.open = false; });
+}
+
+const slides = [
+  ['İlk hamle','Taşların hareketlerini keşfetmekle başla.','lessons'],
+  ['Düzenli pratik','Kısa bulmacalarla tehditleri ve matı tanı.','puzzles'],
+  ['Birlikte oyun','Bir arkadaşınla aynı tahtada sırayla oyna.','local'],
+  ['Kendi hızında','Bilgisayar rakibine karşı deneme yap.','computer'],
+  ['Tahtayı tanı','Karelerin adlarını öğrenip hızlıca bul.','vision'],
+  ['Oyunu incele','Hamleleri analiz tahtasında tekrar oynat.','analysis']
+];
+function home() {
+  const stats = [['👧','14M+','Mutlu Çocuklar'],['🏫','34K+','Okullar'],['♟','112M+','Oynanan Oyunlar'],['🧩','140M+','Bulmaca Çözüldü'],['📕','19M+','Alınan Dersler']];
+  const benefits = [
+    ['Güvenli oyun','Yerel oyunlarda sohbet veya kişisel bilgi paylaşımı gerekmez.'],
+    ['Eğitim amaçlı ekran süresi','Örüntü tanıma ve problem çözme becerilerini satrançla geliştir.'],
+    ['Sınıfta satranç','Öğretmenler için başlangıç etkinliklerini ve ders planını keşfet.'],
+    ['Kendi hızında öğren','Taşların hareketinden mat alıştırmalarına adım adım ilerle.']
+  ];
+  main.innerHTML = `<section class="hero"><div class="scene"><i class="cloud"></i><i class="cloud right"></i><i class="hill"></i>
+    <h1>Çocuklar İçin 1 Numaralı Satranç Sitesi</h1>
+    <div class="hero-art" aria-hidden="true"><span>♜</span><span>♞</span><span>♚</span><span>♝</span><span>♟</span></div></div>
+    <div class="hero-actions">${link('play','Hemen Oyna','cta')}${link('learn','Satranç Öğrenin','cta')}</div></section>
+    <div class="stats" aria-label="Romakat Akademi topluluk istatistikleri">${stats.map(([icon,num,label]) => `<div><span class="icon" aria-hidden="true">${icon}</span><b>${num}</b><span>${label}</span></div>`).join('')}</div>
+    ${section('Kendi Hızında Satranç Oyna','<p>Oyun oyna, temel kuralları öğren ve satranç bulmacalarını çöz.</p>'+cards(['online','computer','lessons','puzzles']))}
+    ${section("Çocuklar Neden Romakat Akademi’yi Seviyor?",`<div class="cards">${benefits.map(([h,p]) => `<article class="card"><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>`,'feature')}
+    ${section('İlham veren topluluğumuza katılın','<div class="carousel" aria-label="Satranç etkinlikleri"><div id="slide" aria-live="polite"></div><div class="controls" id="slides"></div></div>')}
+    ${section('Yeni ne var?',cards(articles))}
+    ${section('Romakat Akademi Altın Üyeliği',`<p>${link('membership','Üyelik seçeneklerini incele','cta')}</p>`,'feature')}
+    ${section('Çocuklar için satranç uygulaması',`<p>${link('app','iOS ve Android seçenekleri','cta')}</p>`)}`;
+  let active = 0;
+  const controls = document.querySelector('#slides');
+  controls.innerHTML = `<button data-offset="-1">Önceki</button>${slides.map((_,i) => `<button data-slide="${i}" aria-label="${i+1}. slayta git">${i+1}</button>`).join('')}<button data-offset="1">Sıradaki</button>`;
+  const showSlide = () => {
+    const [h,p,id] = slides[active];
+    document.querySelector('#slide').innerHTML = `<h3>${h}</h3><blockquote>${p}</blockquote>${link(id)}`;
+    controls.querySelectorAll('[data-slide]').forEach(el => el.setAttribute('aria-current',String(Number(el.dataset.slide) === active)));
+  };
+  controls.onclick = ({target}) => {
+    if (!target.matches('button')) return;
+    active = target.dataset.slide === undefined ? (active + Number(target.dataset.offset) + slides.length) % slides.length : Number(target.dataset.slide);
+    showSlide();
+  };
+  showSlide();
+}
+
+const mate = (fen,hint) => ({fen,hint,kind:'mate',goal:'Beyaz oynar. Tek hamlede mat et.',
+  win:(_,next) => inCheck(next) && !legalMoves(next).length});
+const capture = (fen,piece,label,hint) => ({fen,hint,kind:'capture',target:piece,goal:`Beyaz oynar. Rakibin ${label} al.`,
+  win:(move,_,before) => before.board[move.to] === piece});
+const rookMates = [
+  mate('7k/8/6K1/8/8/8/8/5R2 w - - 0 1','Kaleyi sekizinci yataya götür.'),
+  mate('k7/8/1K6/8/8/8/8/2R5 w - - 0 1','Sol üst köşedeki şahı son sıradan sıkıştır.'),
+  mate('8/8/8/8/8/6K1/5R2/7k w - - 0 1','Kaleyi birinci sıraya indir.')
+];
+const queenMates = [
+  mate('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1','Şahın veziri koruyacağı bir kare bul.'),
+  mate('k7/2Q5/1K6/8/8/8/8/8 w - - 0 1','Veziri sol üst köşeye yakın bir kareye getir.'),
+  mate('8/8/8/8/8/6K1/5Q2/7k w - - 0 1','Köşedeki şahın kaçış karelerine bak.')
+];
+const tactics = [
+  capture('4k3/8/8/8/3q4/8/8/3RK3 w - - 0 1','q','vezirini','Dikey hatta duran kaleyi kullan.'),
+  capture('4k3/8/8/3r4/8/2N5/8/4K3 w - - 0 1','r','kalesini','At L biçiminde hareket eder.'),
+  capture('4k3/8/8/7q/8/8/4B3/4K3 w - - 0 1','q','vezirini','Filin çapraz hattını izle.')
+];
+const exercises = [rookMates[0],tactics[0],queenMates[0],rookMates[1],tactics[1],queenMates[1],rookMates[2],tactics[2],queenMates[2]];
+const puzzleSets = {puzzles:exercises,duel:exercises,'rook-mate':rookMates,'queen-mate':queenMates,tactics};
+const formatClock = milliseconds => {
+  const seconds = Math.max(0,Math.ceil(milliseconds/1000));
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+};
+const pieceGlyphs = {p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
+const pieceNames = Object.fromEntries(lessons.map(([id,name]) => [id,name.toLocaleLowerCase('tr')]));
+
+function animateGuestMove(board, to, celebration){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const square=board.querySelector('[data-index="'+to+'"]');
+  square?.classList.remove('ck-move-glow');
+  if(square){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>square.classList.add('ck-move-glow')));
+  }
+  if(!celebration)return;
+  const panel=board.parentElement.querySelector('.game-panel');
+  const old=panel.querySelector('.ck-game-celebration');
+  old?.remove();
+  const stars=document.createElement('div');
+  stars.className='ck-game-celebration';
+  stars.setAttribute('aria-hidden','true');
+  const colors=['#e29210','#47912b','#4488c4','#a655a1'];
+  for(let i=0;i<8;i++){
+    const particle=document.createElement('span');
+    particle.textContent=i%2?'✦':'★';
+    particle.style.setProperty('--tone',colors[i%colors.length]);
+    particle.style.setProperty('--dx',((i-3.5)*18)+'px');
+    particle.style.setProperty('--dy',(-18-(i%3)*14)+'px');
+    particle.style.setProperty('--spin',((i-3.5)*21)+'deg');
+    stars.append(particle);
+  }
+  panel.prepend(stars);
+  setTimeout(()=>stars.remove(),750);
+}
+
+function boardPage(mode) {
+  const pool = puzzleSets[mode];
+  const puzzle = Boolean(pool), bot = mode === 'computer', analysis = mode === 'analysis';
+  const duel = mode === 'duel', timed = mode === 'online', slow = mode === 'slow';
+  let exercise = 0;
+  let startingPosition = puzzle ? pool[0].fen : INITIAL;
+  let state = readPosition(startingPosition), selected = -1, flipped = false, solved = false, message = '';
+  let previous = [], history = [], timer, clockTimer;
+  let coachedMove = null;
+  let remaining = [300000,300000], stamp = 0, clockResult = '';
+  let round = 0, deadline = 0, scores = [0,0], completedAt = [0,0], duelFinished = false;
+  function saveSlow() {
+    if (!slow) return;
+    try { localStorage.setItem('ck-tr-slow',JSON.stringify({state,previous,history})); } catch {}
+  }
+  if (slow) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('ck-tr-slow'));
+      if (saved?.state?.board?.length === 64 && Array.isArray(saved.previous) && Array.isArray(saved.history)) {
+        ({state,previous,history} = saved);
+      }
+    } catch {}
+  }
+  main.innerHTML = page(labels[mode], `<div class="game"><div id="board" class="board" aria-label="Satranç tahtası"></div>
+    <section class="game-panel"><p id="game-status" role="status"></p>
+    ${timed ? '<label>Oyuncu başına süre <select id="minutes"><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option></select></label><p id="clock"></p>' : ''}
+    ${duel ? '<p id="duel-score"></p><button id="duel-start" class="plain">1. oyuncu başlasın</button><p id="duel-clock"></p>' : ''}
+    <div class="controls"><button id="restart">Yeniden başlat</button><button id="flip">Tahtayı çevir</button>
+      ${duel ? '' : puzzle ? '<button id="hint">İpucu</button><button id="next-puzzle" disabled>Sonraki bulmaca</button>' : timed ? '' : '<button id="undo">Geri al</button>'}</div>
+    <label id="promotion-label" hidden>Terfi taşı <select id="promotion"><option value="q">Vezir</option><option value="r">Kale</option><option value="b">Fil</option><option value="n">At</option></select></label>
+    ${bot ? '<label>Bot seviyesi <select id="level"><option value="easy">Başlangıç</option><option value="medium">Orta</option></select></label>' : ''}
+    ${analysis ? '<label>FEN konumu <textarea id="fen" rows="3"></textarea></label><button class="plain" id="load">Konumu yükle</button>' : ''}
+    <p class="moves" id="moves" aria-label="Hamle geçmişi"></p></section></div>`);
+  const get = id => main.querySelector('#'+id);
+  const board = get('board');
+  board.innerHTML = Array.from({length:64},(_,i) => `<button class="square" data-cell="${i}" type="button"></button>`).join('');
+  const promotion = get('promotion');
+  function paintClock() {
+    if (timed) {
+      const side = state.turn === 'w' ? 0 : 1;
+      const values = remaining.map((value,i) => value - (stamp && i === side ? Date.now()-stamp : 0));
+      get('clock').textContent = `Beyaz ${formatClock(values[0])} · Siyah ${formatClock(values[1])}`;
+      if (stamp && values[side] <= 0) {
+        remaining[side] = 0;
+        stamp = 0;
+        clockResult = `Süre doldu. ${side === 0 ? 'Siyah' : 'Beyaz'} kazandı.`;
+        renderBoard();
+      }
+    }
+    if (duel) {
+      get('duel-clock').textContent = deadline ? `Kalan süre: ${formatClock(deadline-Date.now())}` : '';
+      if (deadline && Date.now() >= deadline) finishRound();
+    }
+  }
+  function finishRound() {
+    completedAt[round] = 45000-Math.max(0,deadline-Date.now());
+    deadline = 0;
+    if (round === 0) {
+      round = 1;
+      get('duel-start').textContent = '2. oyuncu başlasın';
+      message = 'Sıra 2. oyuncuda. Hazır olduğunda başlat.';
+    } else {
+      duelFinished = true;
+      const difference = scores[0]-scores[1] || completedAt[1]-completedAt[0];
+      message = difference === 0 ? 'Düello berabere bitti.' : `${difference > 0 ? 1 : 2}. oyuncu kazandı!`;
+    }
+    renderBoard();
+  }
+  function renderBoard() {
+    const moves = legalMoves(state);
+    const end = gameResult(state,previous,moves);
+    const reverse = flipped ? 63 : 0;
+    board.querySelectorAll('button').forEach((el,view) => {
+      const i = Math.abs(view-reverse), piece = state.board[i];
+      const kind = piece?.toLowerCase();
+      el.dataset.index = i;
+      el.className = 'square';
+      el.classList.toggle('dark',(i + Math.floor(i/8)) % 2 === 1);
+      el.classList.toggle('white', Boolean(piece && colorOf(piece) === 'w'));
+      el.classList.toggle('target',moves.some(move => move.from === selected && move.to === i));
+      el.classList.toggle('ra-coached',Boolean(coachedMove && (i === coachedMove.from || i === coachedMove.to)));
+      el.setAttribute('aria-pressed',String(i === selected));
+      el.setAttribute('aria-label',`${nameOf(i)}${piece ? `, ${colorOf(piece) === 'w' ? 'beyaz' : 'siyah'} ${pieceNames[kind]}` : ''}`);
+      el.innerHTML = `${piece ? pieceGlyphs[kind] : ''}<small aria-hidden="true">${nameOf(i)}</small>`;
+    });
+    get('game-status').textContent = message || clockResult || (duel && !deadline ? 'Her oyuncunun 45 saniyesi var.' : puzzle ? pool[exercise].goal :
+      end || (timed && !stamp ? 'Beyazın ilk hamlesiyle saat başlar.' :
+        `Sıra ${state.turn === 'w' ? 'beyazda' : 'siyahta'}.${inCheck(state) ? ' Şah çekildi.' : ''}`));
+    get('promotion-label').hidden = !moves.some(move => move.from === selected && move.promotion);
+    get('moves').textContent = history.join(' · ');
+    if (duel) {
+      board.hidden = !deadline;
+      get('duel-start').hidden = Boolean(deadline) || duelFinished;
+      get('duel-score').textContent = `1. oyuncu: ${scores[0]} · 2. oyuncu: ${scores[1]}`;
+    } else if (puzzle) get('next-puzzle').disabled = !solved;
+    else if (!timed) get('undo').disabled = !previous.length;
+    if (timed && end) stamp = 0;
+    paintClock();
+  }
+  function make(move, next) {
+    previous.push(state);
+    history.push(nameOf(move.from)+'–'+nameOf(move.to)+(move.promotion ? '='+move.promotion.toUpperCase() : ''));
+    state = next;
+    selected = -1;
+    saveSlow();
+    renderBoard();
+    animateGuestMove(board,move.to,solved || (inCheck(state) && !legalMoves(state).length));
+  }
+  function restart() {
+    clearTimeout(timer);
+    state = readPosition(startingPosition);
+    selected = -1;
+    solved = false;
+    coachedMove = null;
+    message = '';
+    previous = [];
+    history = [];
+    if (timed) {
+      remaining = Array(2).fill(Number(get('minutes').value)*60000);
+      stamp = 0;
+      clockResult = '';
+    }
+    saveSlow();
+    renderBoard();
+  }
+  board.onclick = event => {
+    const cell = event.target.closest('button');
+    paintClock();
+    if (!cell || solved || clockResult || (duel && !deadline) || (bot && state.turn === 'b')) return;
+    const moves = legalMoves(state);
+    if (!puzzle && gameResult(state,previous,moves)) return;
+    const i = Number(cell.dataset.index);
+    const move = moves.find(option => option.from === selected && option.to === i && (!option.promotion || option.promotion === promotion.value));
+    message = '';
+    coachedMove = null;
+    if (!move) {
+      if (puzzle && selected >= 0 && selected !== i && !(state.board[i] && colorOf(state.board[i]) === state.turn)) message = 'Bu taş oraya gidemez ya da şahını tehlikeye atar. Başka bir hamle dene.';
+      selected = selected !== i && state.board[i] && colorOf(state.board[i]) === state.turn ? i : -1;
+      renderBoard();
+      return;
+    }
+    const next = applyMove(state,move);
+    if (puzzle) {
+      const task = pool[exercise];
+      solved = task.win(move,next,state);
+      message = solved ? 'Doğru hamle!' : 'Bu hamle hedefi tamamlamıyor. Tekrar dene.';
+      if (!duel) {
+        const path = nameOf(move.from) + ' → ' + nameOf(move.to) + ': ';
+        coachedMove = move;
+        if (task.kind === 'mate') {
+          if (solved) message = path + 'Şah mat! Rakip şah tehdit altında ve hiçbir yasal savunması yok.';
+          else if (inCheck(next)) message = path + 'Şah çektin, ama rakip hâlâ savunabiliyor. ' + task.hint;
+          else message = path + 'Rakip şah tehdit altında değil. Mat için şah çekmen gerekiyor. ' + task.hint;
+        } else if (task.kind === 'capture') {
+          const target = pieceNames[task.target.toLowerCase()];
+          message = path + (solved ? 'Doğru! Hedef taşı aldın: ' + target + '.' : 'Hedef taş hâlâ tahtada: ' + target + '. ' + task.hint);
+        }
+        if (solved && task.kind) parent.postMessage({type:'ra-skill',key:task.kind}, '*');
+      }
+      if (!solved) { selected = -1; renderBoard(); return; }
+    }
+    if (duel) {
+      scores[round]++;
+      if (exercise + 1 === pool.length) { finishRound(); return; }
+      startingPosition = pool[++exercise].fen;
+      restart();
+      message = 'Doğru! '+pool[exercise].goal;
+      renderBoard();
+      animateGuestMove(board,move.to,true);
+      return;
+    }
+    if (timed) {
+      const now = Date.now();
+      if (stamp) remaining[state.turn === 'w' ? 0 : 1] -= now-stamp;
+      stamp = now;
+    }
+    make(move,next);
+    if (bot) timer = setTimeout(() => {
+      if (!board.isConnected) return;
+      const options = legalMoves(state);
+      if (gameResult(state,previous,options)) return;
+      const value = {p:1,n:3,b:3,r:5,q:9,k:0};
+      const score = move => (value[state.board[move.to]?.toLowerCase()] || 0) + (move.promotion ? 8 : 0);
+      const best = Math.max(...options.map(score));
+      const choices = get('level').value === 'medium' ? options.filter(option => score(option) === best) : options;
+      const reply = choices[Math.floor(Math.random()*choices.length)];
+      make(reply,applyMove(state,reply));
+    },350);
+  };
+  get('restart').onclick = () => {
+    if (analysis) startingPosition = INITIAL;
+    if (duel) {
+      round = 0; deadline = 0; scores = [0,0]; completedAt = [0,0]; duelFinished = false;
+      get('duel-start').textContent = '1. oyuncu başlasın';
+    }
+    restart();
+  };
+  get('flip').onclick = () => { flipped = !flipped; renderBoard(); };
+  if (duel) {
+    get('duel-start').onclick = () => {
+      exercise = 0;
+      startingPosition = pool[0].fen;
+      deadline = Date.now()+45000;
+      restart();
+    };
+  } else if (puzzle) {
+    get('hint').onclick = () => { if (!solved) { message = pool[exercise].hint; renderBoard(); } };
+    get('next-puzzle').onclick = () => { exercise = (exercise+1)%pool.length; startingPosition = pool[exercise].fen; restart(); };
+  } else if (!timed) {
+    get('undo').onclick = () => {
+      clearTimeout(timer);
+      const count = bot && state.turn === 'w' ? Math.min(previous.length,2) : 1;
+      for (let i=0;i<count;i++) { state = previous.pop(); history.pop(); }
+      selected = -1;
+      message = '';
+      saveSlow();
+      renderBoard();
+    };
+  }
+  if (timed) get('minutes').onchange = restart;
+  if (timed || duel) clockTimer = setInterval(() => {
+    if (board.isConnected) paintClock();
+    else clearInterval(clockTimer);
+  },150);
+  if (analysis) {
+    get('fen').value = INITIAL;
+    get('load').onclick = () => {
+      try { readPosition(get('fen').value); startingPosition = get('fen').value; restart(); }
+      catch (error) { message = error.message; renderBoard(); }
+    };
+  }
+  renderBoard();
+}
+
+const explanations = {
+  rules:['Amaç', 'Rakip şahı mat etmektir. Şah tehditten bir hamleyle kurtulamıyorsa oyun biter.',
+    'Oyun düzeni','Tahtanın sağ alt köşesi açık renklidir. Beyaz başlar. Oyuncular sırayla birer hamle yapar.',
+    'Özel hamleler','Rok, şah ve kalenin birlikte hareketidir. Piyon son sıraya ulaşınca terfi eder. Geçerken alma, rakip piyon iki kare ilerlediğinde hemen sonraki hamlede uygulanabilir.'],
+  teach:['Tahtayı tanıt','Önce açık ve koyu kareleri, sütun harflerini ve sıra sayılarını birlikte bulun.',
+    'Bir taşla başla','Boş tahtaya bir kale koyun ve çocuktan işaretlediğiniz kareye ulaşmasını isteyin. Ardından fil ve atı deneyin.',
+    'Kısa oyunlarla ilerle','Taşları öğrendikten sonra bulmaca çözün ve beraber bir oyun oynayın.'],
+  yagiz:['Türkiye’den bir büyükusta','Yağız Kaan Erdoğmuş, genç yaşta satrançta büyükusta unvanına ulaşan Türk oyuncudur.',
+    'Pratik fikri','Bir satranç oyununda hangi hamlelerin şah tehdidi oluşturduğunu analiz tahtasında incele.'],
+  classroom:['Tahtayı birlikte keşfet','Her öğrenci sırayla bir taşın gidebileceği kareleri söyler. Sınıf, gerekçeleri beraber tartışır.',
+    'Etkinlik','Önce tahta görüşü egzersizini kullanın. Ardından ikili gruplarla kısa bir oyun oynayın.'],
+  'lesson-planner':['5 dakika · Kareler','Sınıfla birlikte a1, h1, a8 ve h8 karelerini bulun.',
+    '10 dakika · Taşlar','Öğrenciler sırayla bir taşın hareketini gösterir.',
+    '10 dakika · Uygulama','Öğrenciler ikili gruplar hâlinde serbest konum oynar ve bir hamleyi açıklar.'],
+  infographics:['Tahtayı hatırla','Dikey sütunlar a–h, yatay sıralar 1–8 ile gösterilir.',
+    'Taşların hareketi','Kale düz, fil çapraz, vezir düz ve çapraz, at L biçiminde gider.'],
+  legal:['Yerel çalışma','Oyun ve alıştırmalar tarayıcıda çalışır. Hesap, sohbet, ödeme ve analitik hizmetleri kullanılmaz.',
+    'Yerel kayıt','Avatar seçimi yalnızca bu tarayıcının yerel depolama alanında tutulur.'],
+  about:['Romakat Akademi','Satranç öğrenmek ve pratik yapmak için çocuklara özel güvenli Türkçe satranç akademisi.'],
+  membership:['Romakat Akademi Altın','Altın Üyelik bilgileri ve avantajları Romakat Akademi üzerinde sunulmaktadır.'],
+  grants:['Okul ve kulüpler','Yerel ders içeriğini sınıf veya okul kulübü etkinliğinde kullanabilirsiniz. Romakat Akademi okul ve kulüp duyurularını buradan takip edebilirsiniz.'],
+  events:['Etkinlik fikirleri','Tahta görüşü çalışması, iki kişilik oyun ve mat bulmacası ile bir satranç günü planla.'],
+  'events-calendar':['Etkinlik takvimi','Romakat Akademi güncel etkinlik ve turnuva takvimini buradan takip edebilirsiniz.'],
+  videos:['Kısa satranç dersleri','Türkçe metinli taş derslerini açabilir ve Romakat Akademi eğitim içeriklerini keşfedebilirsiniz.'],
+  login:['Çevrimiçi hesap','Romakat Akademi hesabına giriş yaparak ilerlemeni sürdürebilirsin.'],
+  register:['Romakat Akademi hesabı','Ücretsiz Romakat Akademi hesabı oluşturarak hemen oynamaya başlayabilirsin.']
+};
+const externalPaths = {videos:'learn/videos',membership:'membership',
+  grants:'grants',events:'events','events-calendar':'events-calendar',login:'login',register:'register'};
+const stores = '<div class="controls"><a class="cta small" href="#play">Hemen Oyna</a><a class="cta small" href="#learn">Derslere Başla</a></div>';
+function vision() {
+  main.innerHTML = page(labels.vision,`<div class="game"><div class="board" id="vision-board" aria-label="Kare bulma tahtası"></div>
+    <div class="game-panel"><p id="goal" role="status"></p><p id="score"></p></div></div>`);
+  let target = Math.floor(Math.random()*64), score = 0;
+  const show = feedback => {
+    document.querySelector('#goal').textContent = `${feedback} ${nameOf(target)} karesini bul.`.trim();
+    document.querySelector('#score').textContent = `Doğru: ${score}`;
+  };
+  const board = document.querySelector('#vision-board');
+  board.innerHTML = Array.from({length:64},(_,i) => `<button class="square ${(i+Math.floor(i/8))%2 ? 'dark' : ''}" data-i="${i}" aria-label="${nameOf(i)}"><small aria-hidden="true">${i%8 === 0 ? 8-Math.floor(i/8) : ''}${i>=56 ? files[i%8] : ''}</small></button>`).join('');
+  board.onclick = event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    if (Number(choice.dataset.i) !== target) { show('Tekrar dene.'); return; }
+    score++;
+    target = (target + 1 + Math.floor(Math.random()*63))%64;
+    show('Doğru!');
+  };
+  show('');
+}
+
+const listings = {
+  play:['online','computer','local','slow','puzzles','duel','vision','workouts','analysis'],
+  learn:['lessons','videos','puzzles','articles','terms','analysis'],
+  articles, resources:['classroom','lesson-planner','infographics','terms','articles'],
+  workouts:['rook-mate','queen-mate','tactics','vision']
+};
+const aliases = {
+  'play/online':'online','play/computer':'computer','learn/lessons':'lessons','learn/videos':'videos','learn/articles':'articles',
+  'learn/classroom':'classroom','learn/terms':'terms','puzzles/duel':'duel','me/shop/avatar':'avatar','slowchess/play':'slow',
+  'resources/infographics':'infographics','learn/articles/satranc-nasil-oynanir':'rules',
+  'learn/articles/cocuklariniza-satranc-oynamayi-ogretin':'teach','learn/articles/gm-yagiz-erdogmus-genc-satranc-dahisi':'yagiz'
+};
+const raPieceQuiz = {"p":["Piyon normalde nasıl taş alır?","Öne çapraz bir kare","Düz ileri bir kare","Yana bir kare","Piyon düz ilerler, taş alırken öne çapraz gider."],"n":["At hangi yolu izler?","İki kare bir yöne, bir kare yana","Düz bir çizgi","Sadece çapraz","At L çizer ve aradaki taşların üstünden atlayabilir."],"b":["Fil nasıl ilerler?","Çapraz","Düz","L çizerek","Fil çapraz ilerler ve aynı renkteki karelerde kalır."],"r":["Kale hangi çizgilerde ilerler?","Yatay ve dikey","Sadece çapraz","L çizerek","Kale düz çizgide, önünde engel yoksa birden çok kare gidebilir."],"q":["Vezir nerelerde ilerleyebilir?","Yatay, dikey ve çapraz","Sadece yatay","Sadece çapraz","Vezir kalenin düz yollarını ve filin çapraz yollarını kullanır."],"k":["Şah normal bir hamlede kaç kare gider?","Bir kare","İki kare","İstediği kadar","Şah tehdit altında olmayan bitişik bir kareye gidebilir."]};
+function raLessonQuiz(piece,title) {
+  const [question,answer,wrongA,wrongB] = raPieceQuiz[piece];
+  const options = [wrongA,answer,wrongB];
+  const rotate = 'pnbrqk'.indexOf(piece)%3;
+  return `<fieldset class="ra-piece-quiz" data-quiz="${piece}"><legend>${title}: Mini alıştırma</legend><p>${question}</p><div class="ra-answers">${options.map((_,i)=>{const label=options[(i+rotate)%3];return `<button type="button" data-answer="${label===answer?'correct':'retry'}">${label}</button>`;}).join('')}</div><p role="status"></p></fieldset>`;
+}
+function render() {
+  const raw = document.documentElement.dataset.route || 'play';
+  const id = aliases[raw] || (raw === 'index.html' || raw.includes('/') && !location.hash ? 'home' : raw) || 'home';
+  document.title = id === 'home' ? 'Romakat Akademi | Satranç Oyna ve Öğren' : `${labels[id] || 'Sayfa bulunamadı'} | Romakat Akademi`;
+  closeMenu();
+  window.scrollTo(0,0);
+  if (id === 'home') { home(); return; }
+  if (Object.hasOwn(puzzleSets,id) || ['online','computer','local','slow','analysis'].includes(id)) { boardPage(id); return; }
+  if (id === 'vision') { vision(); return; }
+  if (listings[id]) { main.innerHTML = page(labels[id],cards(listings[id])); return; }
+  if (id === 'lessons' || id === 'terms') {
+    const terms = [['Şah','Şahın rakip taş tarafından tehdit edilmesi.'],['Mat','Tehdit altındaki şahı kurtaran yasal hamlenin kalmaması.'],['Pat','Şah tehdit altında değilken sıradaki oyuncunun yasal hamlesinin kalmaması.'],['Rok','Şah ve kaleyle yapılan özel hamle.'],['Terfi','Son sıraya ulaşan piyonun vezir, kale, fil veya ata dönüşmesi.']];
+    const content = id === 'lessons' ? lessons.map(([,title,body]) => [title,body]) : terms;
+    if (id === 'lessons') { const mini = pc => { let h = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const dr = r - 2, dc = c - 2, ar = Math.abs(dr), ac = Math.abs(dc); let m = false; if (pc === 'p') m = dc === 0 && (dr === -1 || dr === -2); if (pc === 'n') m = ar * ac === 2; if (pc === 'b') m = ar === ac && ar > 0; if (pc === 'r') m = (ar === 0) !== (ac === 0); if (pc === 'q') m = (ar === ac && ar > 0) || ((ar === 0) !== (ac === 0)); if (pc === 'k') m = Math.max(ar, ac) === 1; const x = pc === 'p' && dr === -1 && ac === 1; h += `<span class="${(r + c) % 2 ? 'd' : 'l'}${m ? ' m' : ''}${x ? ' x' : ''}">${r === 2 && c === 2 ? pieceGlyphs[pc] : ''}</span>`; } return `<div class="ck-mini" aria-hidden="true">${h}</div>`; }; main.innerHTML = page(labels[id], `<p class="ck-lead">Her taşın bir süper gücü var! Bir karta dokun, taşın gidebildiği kareleri mini tahtada gör.</p><div class="ck-lessons">${lessons.map(([pc,title,body], i) => `<details class="ck-lesson"${i === 0 ? ' open' : ''}><summary><span class="ck-lg" aria-hidden="true">${pieceGlyphs[pc]}</span><span>${title}</span></summary><div class="ck-lesson__body">${mini(pc)}<p>${body}</p>${raLessonQuiz(pc,title)}</div></details>`).join('')}</div>` + cards(['puzzles','vision']));
+      main.querySelectorAll('[data-quiz]').forEach(quiz => {
+        quiz.addEventListener('click',event=>{
+          const button=event.target.closest('button[data-answer]');
+          if(!button)return;
+          const correct=button.dataset.answer==='correct';
+          quiz.querySelector('[role="status"]').textContent=(correct?'Doğru! ':'Bir daha dene. ')+raPieceQuiz[quiz.dataset.quiz][4];
+          if(correct)parent.postMessage({type:'ra-skill',key:quiz.dataset.quiz},'*');
+        });
+      });
+      return; }
+    main.innerHTML = page(labels[id],content.map(([title,body]) => `<details><summary>${title}</summary><p>${body}</p></details>`).join('')+cards(['analysis','puzzles']));
+    return;
+  }
+  if (id === 'avatar') {
+    main.innerHTML = page(labels[id], `<p>Bir satranç taşı seç.</p><div class="controls">${lessons.map(([piece,label]) =>
+      `<button data-avatar="${piece}" aria-label="${label}">${pieceGlyphs[piece]}</button>`).join('')}</div><p id="avatar-status" role="status"></p>`);
+    let avatar;
+    try { avatar = localStorage.getItem('ck-tr-avatar'); } catch {}
+    const buttons = main.querySelectorAll('[data-avatar]');
+    const show = () => buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.avatar === avatar)));
+    buttons.forEach(button => button.onclick = () => {
+      avatar = button.dataset.avatar;
+      try { localStorage.setItem('ck-tr-avatar',avatar); } catch {}
+      show();
+      document.querySelector('#avatar-status').textContent = `Seçilen taş: ${button.getAttribute('aria-label')}`;
+    });
+    show();
+    return;
+  }
+  if (id === 'app') { main.innerHTML = page(labels[id],'<p>Romakat Akademi bir uygulama mağazasından indirilmez: telefonunda ve tabletinde tarayıcıdan çalışır. İstersen ana ekranına bir uygulama gibi ekleyebilirsin.</p><div class=ck-app-steps><section><b>📱 iPhone ve iPad</b><ol><li>Safari ile romakatakademi.com adresini aç.</li><li>Alttaki Paylaş düğmesine dokun.</li><li>Ana Ekrana Ekle seçeneğine dokun.</li></ol></section><section><b>🤖 Android telefon ve tablet</b><ol><li>Chrome ile romakatakademi.com adresini aç.</li><li>Sağ üstteki ⋮ menüsüne dokun.</li><li>Ana ekrana ekle seçeneğine dokun.</li></ol></section></div><p class=ck-app-note>⭐ Hesap, indirme ya da ödeme gerekmez. Avatarın ve yıldızların bu cihazda saklanır.</p>'); return; }
+  if (explanations[id]) {
+    const chunks = explanations[id];
+    let content = articles.includes(id) ? `<img src="${inlineImages[id]}" alt="" width="700">` : '';
+    for (let i=0;i<chunks.length;i+=2) content += `<h2>${chunks[i]}</h2><p>${chunks[i+1]}</p>`;
+    if (externalPaths[id]) content += `<a class="cta" href="#play">Romakat Akademi’de başla</a>`;
+    if (id === 'videos') content += cards(['lessons']);
+    if (articles.includes(id)) content += cards(['lessons','analysis']);
+    main.innerHTML = page(labels[id],content);
+    return;
+  }
+  main.innerHTML = page('Sayfa bulunamadı',`<p>${link('home','Ana sayfaya dön','cta')}</p>`);
+}
+window.addEventListener('hashchange',render);
+render();
+
+document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;event.preventDefault();parent.location.hash=a.getAttribute('href');});</script></body></html>

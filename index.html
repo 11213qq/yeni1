@@ -2393,7 +2393,7 @@ function loadGuestDocument() {
   if (!guestDocumentPromise) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
-    guestDocumentPromise = fetch('./romakat-media/guest-a73.txt', {signal:controller.signal})
+    guestDocumentPromise = fetch('./romakat-media/guest-mobile-controls.txt', {signal:controller.signal})
       .then(response => {
         if (!response.ok) throw Error('Satranç içeriği alınamadı.');
         return response.text();
@@ -2853,6 +2853,14 @@ async function selectPage() {
     .replace("const choices = get('level').value === 'medium' ? options.filter(option => score(option) === best) : options;","const ckLevel = get('level').value; let choices; if (ckLevel === 'hard') { const val = {p:1,n:3,b:3,r:5,q:9,k:0}; const material = st => st.board.reduce((sum,p) => p ? sum + (colorOf(p) === 'b' ? 1 : -1) * val[p.toLowerCase()] : sum, 0); let bestVal = -Infinity; choices = []; for (const option of options) { const after = applyMove(state, option); const replies = legalMoves(after); let worst; if (!replies.length) worst = inCheck(after) ? 1000 : 0; else { worst = Infinity; for (const reply of replies) { const after2 = applyMove(after, reply); let v = material(after2); if (inCheck(after2) && !legalMoves(after2).length) v = -1000; if (v < worst) worst = v; } } if (worst > bestVal) { bestVal = worst; choices = [option]; } else if (worst === bestVal) choices.push(option); } const ckCenter = m => { const x = m.to % 8, y = Math.floor(m.to / 8); return /k/i.test(state.board[m.from]) ? -3 : -(Math.abs(3.5 - x) + Math.abs(3.5 - y)) + (y > Math.floor(m.from / 8) ? 1 : 0); }; choices.sort((a, b) => ckCenter(b) - ckCenter(a)); choices = choices.slice(0, Math.min(3, choices.length)); } else choices = ckLevel === 'medium' ? options.filter(option => score(option) === best) : options;")
     .replace('\u003c/body>',()=>iframeHelper+'<'+'script>('+ckLearnPage.toString()+')();<'+'/script>'+'\u003c/body>');
 }
+document.querySelector('.ck-skip-link')?.addEventListener('click',event=>{
+  const content=document.getElementById('main-content');
+  if(!content)return;
+  event.preventDefault();
+  if(!content.hasAttribute('tabindex'))content.tabIndex=-1;
+  content.focus();
+  content.scrollIntoView({block:'start',behavior:'instant'});
+});
 addEventListener('hashchange',selectPage);
 addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
 <script>
@@ -3427,11 +3435,11 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
           <button type="button" class="ck-sound-btn" id="ck-sound-toggle" aria-pressed="${soundOn}">${soundOn?'🔊 Ses':'🔇 Sessiz'}</button>
         </div>
       </div>
-      <div class="ck-fun-tabs" role="tablist">
-        <button type="button" class="ck-fun-tab" role="tab" aria-selected="true" data-tab="knight">🐴 Atın Yıldız Avı</button>
-        <button type="button" class="ck-fun-tab" role="tab" aria-selected="false" data-tab="mate">🧩 1 Hamlede Mat!</button>
-        <button type="button" class="ck-fun-tab" role="tab" aria-selected="false" data-tab="memory">🧠 Taş Hafıza</button>
-        <button type="button" class="ck-fun-tab" role="tab" aria-selected="false" data-tab="quiz">🎯 Taş Bilmecesi</button>
+      <div class="ck-fun-tabs" role="tablist" aria-label="Satranç mini oyunları">
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-knight" aria-controls="ck-panel-knight" aria-selected="true" data-tab="knight">🐴 Atın Yıldız Avı</button>
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-mate" aria-controls="ck-panel-mate" aria-selected="false" data-tab="mate">🧩 1 Hamlede Mat!</button>
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-memory" aria-controls="ck-panel-memory" aria-selected="false" data-tab="memory">🧠 Taş Hafıza</button>
+        <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-quiz" aria-controls="ck-panel-quiz" aria-selected="false" data-tab="quiz">🎯 Taş Bilmecesi</button>
 <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-coords" aria-controls="ck-panel-coords" aria-selected="false" data-tab="coords">Kare Dedektifi</button>
 <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-forks" aria-controls="ck-panel-forks" aria-selected="false" data-tab="forks">Atla Çatal Kur</button>
         <button type="button" class="ck-fun-tab" role="tab" id="ck-tab-treasure" aria-controls="ck-panel-treasure" aria-selected="false" data-tab="treasure">Hazine Peşinde</button>
@@ -3485,7 +3493,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
     </div>
   </div>
 </div>
-      <div class="ck-fun-panel" data-panel="knight">
+      <div class="ck-fun-panel" id="ck-panel-knight" role="tabpanel" aria-labelledby="ck-tab-knight" data-panel="knight">
         <div class="ck-game-grid">
           <div class="ck-mini-board grid-5" id="ck-knight-board" aria-label="Atın Yıldız Avı tahtası"></div>
           <div class="ck-game-info">
@@ -3502,7 +3510,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
           </div>
         </div>
       </div>
-      <div class="ck-fun-panel" data-panel="mate" hidden>
+      <div class="ck-fun-panel" id="ck-panel-mate" role="tabpanel" aria-labelledby="ck-tab-mate" data-panel="mate" hidden>
         <div class="ck-game-grid">
           <div class="ck-mini-board grid-8" id="ck-mate-board" aria-label="1 Hamlede Mat bulmaca tahtası"></div>
           <div class="ck-game-info">
@@ -3520,7 +3528,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
           </div>
         </div>
       </div>
-      <div class="ck-fun-panel" data-panel="memory" hidden>
+      <div class="ck-fun-panel" id="ck-panel-memory" role="tabpanel" aria-labelledby="ck-tab-memory" data-panel="memory" hidden>
         <div class="ck-mem-wrap">
           <div class="ck-game-meta" style="justify-content:center">
             <span class="ck-meta-chip">🃏 Eşleşme: <strong id="ck-mem-pairs">0 / 6</strong></span>
@@ -3534,7 +3542,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
           </div>
         </div>
       </div>
-      <div class="ck-fun-panel" data-panel="quiz" hidden>
+      <div class="ck-fun-panel" id="ck-panel-quiz" role="tabpanel" aria-labelledby="ck-tab-quiz" data-panel="quiz" hidden>
         <div class="ck-quiz-box">
           <div class="ck-game-meta" style="justify-content:center">
             <span class="ck-meta-chip">❓ Soru: <strong id="ck-quiz-num">1 / 8</strong></span>
@@ -3607,16 +3615,37 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
       if(soundOn)playTone([[523,.09],[659,.11]]);
     });
 
-    // Tabs
-    zone.querySelectorAll('.ck-fun-tab').forEach(tab=>{
-      tab.addEventListener('click',()=>{
-        const target=tab.dataset.tab;
-        zone.querySelectorAll('.ck-fun-tab').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
-        zone.querySelectorAll('.ck-fun-panel').forEach(p=>{p.hidden=p.dataset.panel!==target;});
+    const gameTabs = [...zone.querySelectorAll('.ck-fun-tab')];
+    const gamePanels = [...zone.querySelectorAll('.ck-fun-panel')];
+    function selectGame(tab) {
+      gameTabs.forEach(other => {
+        const active = other === tab;
+        other.tabIndex = active ? 0 : -1;
+        other.setAttribute('aria-selected',String(active));
+      });
+      gamePanels.forEach(game => { game.hidden = game.dataset.panel !== tab.dataset.tab; });
+    }
+    gameTabs.forEach((tab,index) => {
+      tab.addEventListener('click',() => {
+        selectGame(tab);
         playTone([[440,.07]]);
       });
+      tab.addEventListener('keydown',event => {
+        const last = gameTabs.length-1;
+        let target;
+        switch(event.key){
+          case 'ArrowLeft': target = gameTabs[index === 0 ? last : index-1]; break;
+          case 'ArrowRight': target = gameTabs[index === last ? 0 : index+1]; break;
+          case 'Home': target = gameTabs[0]; break;
+          case 'End': target = gameTabs[last]; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectGame(target);
+        target.focus();
+      });
     });
-
+    selectGame(gameTabs[0]);
 
     const trainingFiles = 'abcdefgh';
     const trainingSquares = Array.from({length:64}, (_,i) => trainingFiles[i%8] + (8-Math.floor(i/8)));
@@ -5246,7 +5275,7 @@ addEventListener('DOMContentLoaded',selectPage,{once:true});</script>
    +'.ck-mini{display:grid;grid-template-columns:repeat(5,1fr);width:168px;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid #1b3159}.ck-mini span{display:grid;place-items:center;font-size:24px;color:#132340;position:relative}.ck-mini .l{background:#f4ead6}.ck-mini .d{background:#8fb3cf}'
    +'.ck-mini .m::after{content:"";width:34%;height:34%;border-radius:50%;background:#e85d38;box-shadow:0 0 0 2px #fffdf7}.ck-mini .x{background:#f6a58c}'
    +'@media (max-width:420px){.ck-lesson__body{grid-template-columns:1fr}.ck-mini{width:150px}}'
-   +'[class*="board"] small{font-size:11px!important;font-weight:700!important}.ck-lesson[open]{grid-column:1/-1}.ck-lesson[open] .ck-lesson__body{grid-template-columns:200px 1fr}.ck-lesson[open] .ck-mini{width:200px}'+'.ck-mated{box-shadow:inset 0 0 0 4px #d6332a!important;background:#f7c6bd!important;animation:ckMate .6s ease 2}@keyframes ckMate{50%{box-shadow:inset 0 0 0 8px #d6332a}}'+'.ck-solved #game-status{display:block;font:700 26px/1.15 Fredoka,system-ui,sans-serif;color:#17603a;background:#e6f6ea;border:2px solid #9fd8ae;border-radius:16px;padding:14px 16px;margin:4px 0 10px;animation:ckWinIn .45s cubic-bezier(.2,1.4,.4,1) both}.ck-solved #game-status::before{content:\"🏆 \"}.ck-solved #game-status::after{content:\"  +1 ⭐\";color:#b07800;font-size:20px}'+'.controls:has([data-avatar]){display:grid;grid-template-columns:repeat(3,112px);gap:16px;margin:18px 0}[data-avatar]{width:112px!important;height:112px!important;border-radius:26px!important;font-size:62px!important;line-height:1!important;background:#fffdf7!important;color:#132340!important;border:2.5px solid #e5d7be!important;box-shadow:0 6px 0 #e5d7be!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}[data-avatar]:hover{transform:translateY(-4px);border-color:#e85d38!important;box-shadow:0 10px 0 #f2b8a3!important}[data-avatar][aria-pressed=\"true\"],[data-avatar].selected,[data-avatar].active{background:#1b3159!important;color:#fffdf7!important;border-color:#1b3159!important;box-shadow:0 6px 0 #0d192e!important}[id^=\"avatar-s\"]{font:700 22px/1.3 Fredoka,system-ui,sans-serif;color:#132340}.ck-mini span{font-size:30px!important;line-height:1}'+'.page>h1{position:relative;overflow:hidden;margin:4px 0 26px;padding:44px 260px 44px 48px;border-radius:28px;background:linear-gradient(135deg,#1f3a66,#132340);color:#fffdf7;font:700 clamp(32px,4vw,46px)/1.1 Fredoka,system-ui,sans-serif;box-shadow:0 14px 30px rgba(19,35,64,.18)}'
+   +'[class*="board"] small{font-size:11px!important;font-weight:700!important}.ck-lesson[open]{grid-column:1/-1}.ck-lesson[open] .ck-lesson__body{grid-template-columns:200px 1fr}.ck-lesson[open] .ck-mini{width:200px}'+'.ck-mated{box-shadow:inset 0 0 0 4px #d6332a!important;background:#f7c6bd!important;animation:ckMate .6s ease 2}@keyframes ckMate{50%{box-shadow:inset 0 0 0 8px #d6332a}}'+'.ck-solved #game-status{display:block;font:700 26px/1.15 Fredoka,system-ui,sans-serif;color:#17603a;background:#e6f6ea;border:2px solid #9fd8ae;border-radius:16px;padding:14px 16px;margin:4px 0 10px;animation:ckWinIn .45s cubic-bezier(.2,1.4,.4,1) both}.ck-solved #game-status::before{content:\"🏆 \"}.ck-solved #game-status::after{content:\"  +1 ⭐\";color:#b07800;font-size:20px}'+'.controls:has([data-avatar]){display:grid;grid-template-columns:repeat(3,minmax(0,112px));gap:clamp(6px,3vw,16px);margin:18px 0}[data-avatar]{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1;border-radius:clamp(14px,4vw,26px)!important;font-size:clamp(28px,12vw,62px)!important;line-height:1!important;background:#fffdf7!important;color:#132340!important;border:2.5px solid #e5d7be!important;box-shadow:0 6px 0 #e5d7be!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}[data-avatar]:hover{transform:translateY(-4px);border-color:#e85d38!important;box-shadow:0 10px 0 #f2b8a3!important}[data-avatar][aria-pressed=\"true\"],[data-avatar].selected,[data-avatar].active{background:#1b3159!important;color:#fffdf7!important;border-color:#1b3159!important;box-shadow:0 6px 0 #0d192e!important}[id^=\"avatar-s\"]{font:700 22px/1.3 Fredoka,system-ui,sans-serif;color:#132340}.ck-mini span{font-size:30px!important;line-height:1}'+'.page>h1{position:relative;overflow:hidden;margin:4px 0 26px;padding:44px 260px 44px 48px;border-radius:28px;background:linear-gradient(135deg,#1f3a66,#132340);color:#fffdf7;font:700 clamp(32px,4vw,46px)/1.1 Fredoka,system-ui,sans-serif;box-shadow:0 14px 30px rgba(19,35,64,.18)}'
 +'.page>h1::before{content:"★ Romakat Akademi";display:block;width:max-content;margin-bottom:12px;padding:6px 14px;border-radius:999px;background:rgba(255,156,122,.18);color:#ffb59c;font:700 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}'
 +'.page>h1::after{content:"♞";position:absolute;right:28px;top:50%;width:170px;height:170px;margin-top:-85px;display:grid;place-items:center;font-size:110px;line-height:1;color:#e85d38;text-shadow:0 5px 0 #8f2e14;background:repeating-conic-gradient(rgba(255,253,247,.10) 0 25%,transparent 0 50%) 0 0/42.5px 42.5px;border-radius:30px;transform:rotate(-6deg)}'
 +'@media (max-width:640px){.page>h1{padding:28px 120px 28px 24px;font-size:30px}.page>h1::after{width:90px;height:90px;margin-top:-45px;font-size:58px;right:14px;background-size:22.5px 22.5px}}'
